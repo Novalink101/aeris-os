@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064b2c">
+  <title>AERIS OS — Desktop</title>
+  <link rel="stylesheet" href="desktop.css">
+  <script src="desktop.js" defer></script>
+</head>
+<body>
+  <div class="wallpaper"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AERIS home"><span class="brand-mark">A</span><span>AERIS</span></a>
+    <button class="search-pill" id="searchOpen"><span>⌕</span> Search anything... <kbd>Ctrl K</kbd></button>
+    <div class="system-tray">
+      <span title="Wi-Fi">◉</span><span title="Battery">▰</span>
+      <span class="date-time" id="dateTime">Mon, Apr 28&nbsp; 16:24</span>
+      <button class="avatar" id="profileButton" aria-label="Open profile">AJ</button>
+    </div>
+  </header>
+
+  <nav class="side-dock" aria-label="Main applications">
+    <button class="dock-item active" data-open="home"><span>⌂</span><small>Home</small></button>
+    <button class="dock-item" data-open="files"><span>▰</span><small>Files</small></button>
+    <button class="dock-item" data-open="browser"><span>◈</span><small>Browser</small></button>
+    <button class="dock-item" data-open="store"><span>▣</span><small>Store</small></button>
+    <button class="dock-item" data-open="music"><span>♫</span><small>Music</small></button>
+    <button class="dock-item" data-open="photos"><span>✿</span><small>Photos</small></button>
+    <button class="dock-item" data-open="settings"><span>⚙</span><small>Settings</small></button>
+    <button class="all-apps" id="launcherOpen" aria-label="All apps">▦</button>
+  </nav>
+
+  <main class="workspace">
+    <section class="welcome glass">
+      <div class="aeris-symbol">A</div>
+      <div><p class="eyebrow">Good afternoon,</p><h1>Welcome back!</h1><p>Your world. One system.</p></div>
+    </section>
+
+    <section class="weather glass">
+      <div class="sun">☀</div><div><strong>24°C</strong><p>Sunny</p><small>Johannesburg</small></div>
+    </section>
+
+    <section class="calendar glass">
+      <div class="panel-heading"><span>▣ &nbsp; Calendar</span><button class="text-button" data-open="calendar">View all →</button></div>
+      <div class="calendar-content"><div class="calendar-date"><span>Mon</span><strong>28</strong><span>Apr</span></div><div class="events"><p><i></i><b>Team Sync</b><small>09:00 – 10:00</small></p><p><i></i><b>Project Review</b><small>14:00 – 15:00</small></p><p><i></i><b>Workout</b><small>18:00 – 19:00</small></p></div></div>
+    </section>
+
+    <section class="store-widget glass">
+      <div class="panel-heading"><span>▣ &nbsp; AERIS Store</span><button class="text-button" data-open="store">Explore →</button></div>
+      <div class="store-tabs"><span class="selected">Home</span><span>Apps</span><span>Games</span><span>Productivity</span><span>Entertainment</span></div>
+      <div class="store-banner"><div><h2>Discover Amazing Apps</h2><p>Make AERIS yours.</p><button class="green-button" data-open="store">Explore Store →</button></div><div class="banner-logo">A</div></div>
+      <div class="popular-head"><b>Popular Apps</b><button class="text-button" data-open="store">See all →</button></div>
+      <div class="app-cards">
+        <div class="app-card"><span class="app-icon mail">✉</span><b>AERIS Mail</b><small>Communication</small><em>★ 4.9</em></div>
+        <div class="app-card"><span class="app-icon notes">▤</span><b>AERIS Notes</b><small>Productivity</small><em>★ 4.8</em></div>
+        <div class="app-card"><span class="app-icon music">♫</span><b>AERIS Music</b><small>Entertainment</small><em>★ 4.8</em></div>
+        <div class="app-card"><span class="app-icon photos">✿</span><b>AERIS Photos</b><small>Media</small><em>★ 4.9</em></div>
+      </div>
+    </section>
+
+    <section class="quick-settings glass">
+      <div class="profile-row"><div class="profile-avatar">AJ</div><div><b>Alex Johnson</b><small>alex@aeris.com</small></div><button class="chevron" id="profileButton2">›</button></div>
+      <div class="toggle-grid"><button class="toggle-tile enabled"><span>◉</span><b>Wi-Fi</b><small>Connected</small></button><button class="toggle-tile enabled"><span>ᛒ</span><b>Bluetooth</b><small>On</small></button><button class="round-toggle">◐<small>Dark Mode</small></button><button class="round-toggle">◉<small>Focus</small></button><button class="round-toggle">✈<small>Airplane</small></button><button class="round-toggle">♟<small>Do Not Disturb</small></button></div>
+      <label class="slider-label">☀ <input type="range" min="0" max="100" value="75" aria-label="Brightness"></label>
+      <label class="slider-label">◖ <input type="range" min="0" max="100" value="60" aria-label="Volume"></label>
+    </section>
+
+    <section class="music-widget glass">
+      <div class="album-art">♫</div><div class="track"><b>Better Days</b><small>AERIS Music</small></div>
+      <div class="music-controls"><button aria-label="Previous">|◀</button><button id="playButton" aria-label="Play or pause">Ⅱ</button><button aria-label="Next">▶|</button></div>
+    </section>
+  </main>
+
+  <footer class="bottom-dock glass">
+    <button class="dock-app home-app" data-open="home" title="AERIS Home">A</button>
+    <button class="dock-app files-app" data-open="files" title="Files">▰</button>
+    <button class="dock-app browser-app" data-open="browser" title="Browser">◈</button>
+    <button class="dock-app store-app" data-open="store" title="Store">▣</button>
+    <button class="dock-app music-app" data-open="music" title="Music">♫</button>
+    <button class="dock-app photos-app" data-open="photos" title="Photos">✿</button>
+    <button class="dock-app settings-app" data-open="settings" title="Settings">⚙</button>
+    <button class="dock-app trash-app" title="Trash">▤</button>
+  </footer>
+
+  <section class="launcher glass hidden" id="launcher">
+    <div class="launcher-top"><h2>Applications</h2><button class="close-button" id="launcherClose">×</button></div>
+    <input class="launcher-search" id="appSearch" type="search" placeholder="Search applications...">
+    <div class="launcher-grid" id="launcherGrid">
+      <button data-open="files"><span class="app-icon files">▰</span>Files</button>
+      <button data-open="browser"><span class="app-icon browser">◈</span>Browser</button>
+      <button data-open="store"><span class="app-icon store">▣</span>Store</button>
+      <button data-open="music"><span class="app-icon music">♫</span>Music</button>
+      <button data-open="photos"><span class="app-icon photos">✿</span>Photos</button>
+      <button data-open="calendar"><span class="app-icon calendar-icon">▦</span>Calendar</button>
+      <button data-open="notes"><span class="app-icon notes">▤</span>Notes</button>
+      <button data-open="settings"><span class="app-icon settings">⚙</span>Settings</button>
+    </div>
+  </section>
+
+  <section class="app-window glass hidden" id="appWindow" aria-live="polite">
+    <div class="window-bar"><div class="window-title"><span id="windowIcon">▰</span><b id="windowTitle">Files</b></div><div class="window-actions"><button id="minimizeWindow" aria-label="Minimize">—</button><button id="maximizeWindow" aria-label="Maximize">□</button><button id="closeWindow" aria-label="Close">×</button></div></div>
+    <div class="window-content" id="windowContent"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
