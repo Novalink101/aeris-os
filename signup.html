@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#034326">
+<title>Create your account | AERIS OS</title>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<section class="brand">
+  <div class="logo"><b>▲</b> AERIS</div>
+  <h1>Your world.<br>One system.</h1>
+  <p>A modern online operating environment. Access your apps, files and workspace from almost anywhere, on your devices.</p>
+  <div class="features">
+    <div class="feature"><i>☁</i> Cloud-based workspace</div>
+    <div class="feature"><i>✦</i> Access from anywhere</div>
+    <div class="feature"><i>▣</i> Connected devices</div>
+  </div>
+</section>
+<section class="panel">
+  <h2>Create your account</h2>
+  <p class="sub">Join AERIS and enter your digital world.</p>
+  
+<form data-demo data-message="Signup demo complete — no account was created because the backend is not connected.">
+  <div class="field"><label for="fullname">Full name</label><input id="fullname" type="text" placeholder="Enter your full name" autocomplete="name" required></div>
+  <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+  <div class="field"><label for="password">Password</label><div class="pass"><input id="password" type="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" onclick="togglePassword('password',this)">Show</button></div></div>
+  <div class="field"><label for="confirmPassword">Confirm password</label><div class="pass"><input id="confirmPassword" type="password" placeholder="Enter password again" minlength="8" autocomplete="new-password" required><button class="toggle" type="button" onclick="togglePassword('confirmPassword',this)">Show</button></div></div>
+  <label class="checkline"><input type="checkbox" required><span>I agree to the <a href="#" data-demo-link>Terms of Service</a> and <a href="#" data-demo-link>Privacy Policy</a>.</span></label>
+  <button class="primary" type="submit">Create Account&nbsp; →</button>
+</form>
+<div class="divider">OR</div><button class="secondary" type="button" onclick="showNotice('Google sign-in will be added when authentication is connected.')">Continue with Google</button>
+<div class="bottom">Already have an account? <a href="signin.html">Sign in</a></div>
+
+  <div class="notice" role="status" aria-live="polite"></div>
+  <div class="fine">© 2026 AERIS OS. All rights reserved.</div>
+</section>
+</main>
+</body>
+</html>
