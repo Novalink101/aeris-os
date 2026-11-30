@@ -1,27 +1,60 @@
-const $ = (id) => document.getElementById(id);
-const appInfo = {
-  home:{title:"AERIS Home",icon:"A",body:'<h2>Welcome to AERIS</h2><p>Your online workspace is ready to explore. This is a frontend preview.</p>'},
-  files:{title:"Files",icon:"▰",body:'<h2>My Files</h2><div class="file-grid"><div class="file-item"><span>📁</span>Documents</div><div class="file-item"><span>📁</span>Downloads</div><div class="file-item"><span>📁</span>Pictures</div><div class="file-item"><span>📁</span>Music</div><div class="file-item"><span>📄</span>Project_Aeris.pdf</div><div class="file-item"><span>🖼</span>Design.png</div><div class="file-item"><span>📝</span>Notes.txt</div></div>'},
-  browser:{title:"AERIS Browser",icon:"◈",body:'<h2>AERIS Browser</h2><p>A clean place to explore the web.</p><input class="launcher-search" style="width:100%" placeholder="Enter a website address or search..." id="browserAddress"><button class="green-button" id="browserGo">Go →</button><p style="margin-top:18px;color:#62816d">Browser navigation is a visual placeholder in this prototype.</p>'},
-  store:{title:"AERIS Store",icon:"▣",body:'<h2>Discover applications</h2><div class="file-grid"><div class="file-item"><span>✉</span>AERIS Mail<br><small>Communication</small></div><div class="file-item"><span>▤</span>AERIS Notes<br><small>Productivity</small></div><div class="file-item"><span>♫</span>AERIS Music<br><small>Entertainment</small></div><div class="file-item"><span>✿</span>AERIS Photos<br><small>Media</small></div></div>'},
-  settings:{title:"Settings",icon:"⚙",body:'<h2>Settings</h2><div class="settings-list"><div>👤 &nbsp; Account and profile</div><div>🎨 &nbsp; Appearance and wallpaper</div><div>🔒 &nbsp; Privacy and security</div><div>🔔 &nbsp; Notifications</div><div>☁ &nbsp; Cloud storage</div><div>ℹ &nbsp; About AERIS</div></div>'},
-  music:{title:"AERIS Music",icon:"♫",body:'<h2>Now playing</h2><div class="file-item" style="max-width:220px;padding:28px"><span style="font-size:55px">♫</span><b>Better Days</b><p>AERIS Music</p><button class="green-button" id="musicPlay">Play / Pause</button></div>'},
-  photos:{title:"Photos",icon:"✿",body:'<h2>Your photos</h2><p>Your photo library will appear here when storage is connected.</p><div class="file-grid" style="margin-top:18px"><div class="file-item"><span>🌄</span>Albums</div><div class="file-item"><span>🖼</span>Recent</div><div class="file-item"><span>⭐</span>Favourites</div></div>'},
-  calendar:{title:"Calendar",icon:"▦",body:'<h2>Calendar</h2><div class="file-item" style="max-width:280px"><span style="font-size:44px">28</span><b>Monday, April</b><p>No additional events</p></div>'},
-  notes:{title:"Notes",icon:"▤",body:'<h2>Quick Notes</h2><textarea style="width:100%;height:220px;border:1px solid #b9dfc6;border-radius:12px;padding:14px;background:#ffffffb8" placeholder="Write a note..."></textarea><p style="font-size:12px;color:#648171;margin-top:8px">Notes are not saved in this frontend preview.</p>'}
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const windows = {
+  files: $("#filesWindow"), store: $("#storeWindow"), settings: $("#settingsWindow"),
+  generic: $("#genericWindow")
 };
-function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function openApp(name){const info=appInfo[name];if(!info)return; $("windowTitle").textContent=info.title;$("windowIcon").textContent=info.icon;$("windowContent").innerHTML=info.body;$("appWindow").classList.remove("hidden");$("launcher").classList.add("hidden");document.querySelectorAll(".dock-item").forEach(b=>b.classList.toggle("active",b.dataset.open===name));const go=$("browserGo");if(go)go.addEventListener("click",()=>showToast("Web navigation will be added in a later version."));const music=$("musicPlay");if(music)music.addEventListener("click",()=>showToast("Music playback is a future feature."))}
-document.addEventListener("click",e=>{const btn=e.target.closest("[data-open]");if(btn)openApp(btn.dataset.open)});
-$("launcherOpen").addEventListener("click",()=>$("launcher").classList.toggle("hidden"));
-$("launcherClose").addEventListener("click",()=>$("launcher").classList.add("hidden"));
-$("closeWindow").addEventListener("click",()=>$("appWindow").classList.add("hidden"));
-$("minimizeWindow").addEventListener("click",()=>$("appWindow").classList.add("hidden"));
-$("maximizeWindow").addEventListener("click",()=>{$("appWindow").classList.toggle("maximized");const w=$("appWindow");if(w.classList.contains("maximized")){w.style.width="calc(100vw - 35px)";w.style.height="calc(100vh - 100px)";w.style.left="50%";w.style.top="50%"}else{w.style.width="min(760px,calc(100vw - 30px))";w.style.height="min(510px,calc(100vh - 130px))"}});
-$("searchOpen").addEventListener("click",()=>{$("launcher").classList.remove("hidden");$("appSearch").focus()});
-$("appSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#launcherGrid button").forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?"grid":"none")});
-$("profileButton").addEventListener("click",()=>openApp("settings"));$("profileButton2").addEventListener("click",()=>openApp("settings"));
-$("playButton").addEventListener("click",e=>{e.currentTarget.textContent=e.currentTarget.textContent==="Ⅱ"?"▶":"Ⅱ";showToast("Music controls are a visual preview.")});
-function updateClock(){const d=new Date();$("dateTime").textContent=d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+"  "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",hour12:false})}
-updateClock();setInterval(updateClock,30000);
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("launcher").classList.remove("hidden");$("appSearch").focus()}if(e.key==="Escape"){$("launcher").classList.add("hidden");$("appWindow").classList.add("hidden")}});
+const appInfo = {
+  browser:["◎","Browser","AERIS Browser","A clean place to explore the web. Browser navigation will be connected in a later build."],
+  calendar:["▦","Calendar","Your calendar","Your schedule and upcoming events will live here."],
+  notes:["✎","Notes","A space for ideas","Capture thoughts, lists and quick notes in your workspace."],
+  photos:["▧","Photos","Your photo library","A home for your images and visual memories."],
+  music:["♫","Music","Your music","Your playlists and listening experience will live here."]
+};
+let z = 20;
+function openApp(name){
+  $("#launcher").classList.remove("open");
+  $("#quickPanel").classList.remove("open");
+  let win = windows[name];
+  if(!win && appInfo[name]){
+    const [icon,title,heading,description] = appInfo[name];
+    $("#genericIcon").textContent=icon; $("#genericTitle").textContent=title;
+    $("#genericSymbol").textContent=icon; $("#genericHeading").textContent=heading;
+    $("#genericDescription").textContent=description; win=windows.generic;
+  }
+  if(name==="launcher"){ $("#launcher").classList.add("open"); return; }
+  if(win){ win.classList.add("open"); win.style.zIndex=++z; win.dataset.app=name; }
+}
+$$("[data-open]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.open)));
+$$(".window").forEach(win=>{
+  win.addEventListener("pointerdown",()=>win.style.zIndex=++z);
+  $$("[data-close]",win).forEach(b=>b.addEventListener("click",()=>win.classList.remove("open","maximised")));
+  $$("[data-minimise]",win).forEach(b=>b.addEventListener("click",()=>win.classList.remove("open")));
+  $$("[data-maximise]",win).forEach(b=>b.addEventListener("click",()=>win.classList.toggle("maximised")));
+});
+$("#searchOpen").addEventListener("click",()=>openApp("launcher"));
+$("#launcherClose").addEventListener("click",()=>$("#launcher").classList.remove("open"));
+$("#quickOpen").addEventListener("click",()=>$("#quickPanel").classList.toggle("open"));
+$("#quickClose").addEventListener("click",()=>$("#quickPanel").classList.remove("open"));
+$("#appFilter").addEventListener("input",e=>{
+  const q=e.target.value.toLowerCase();
+  $$(".launcher-grid button").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));
+});
+$("#transparencyToggle").addEventListener("click",e=>{
+  e.currentTarget.classList.toggle("on");
+  document.body.classList.toggle("solid-mode");
+});
+$("#prevTrack").addEventListener("click",()=>$("#musicStatus").textContent="Previous track · Demo player");
+$("#nextTrack").addEventListener("click",()=>$("#musicStatus").textContent="Next track · Demo player");
+function updateClock(){
+  const d=new Date();
+  $("#clock").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  $("#dayNumber").textContent=d.getDate();
+  $("#weekday").textContent=d.toLocaleDateString([], {weekday:"long"});
+  $("#monthYear").textContent=d.toLocaleDateString([], {month:"long",year:"numeric"});
+}
+updateClock(); setInterval(updateClock,30000);
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openApp("launcher");$("#appFilter").focus();}
+  if(e.key==="Escape"){$("#launcher").classList.remove("open");$("#quickPanel").classList.remove("open");}
+});
