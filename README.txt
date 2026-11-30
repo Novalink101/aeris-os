@@ -1,0 +1,1 @@
+AERIS OS visual desktop prototype. Open index.html in a browser. Upload index.html, aeris.css and aeris.js to the repository root for GitHub Pages. Frontend demo only; no cloud or account services connected.
