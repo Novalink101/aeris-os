@@ -1,25 +1,23 @@
-# AERIS OS Desktop — Frontend Preview
+# AERIS OS — Desktop UI Prototype v2
 
-This package contains the first AERIS desktop/home-screen prototype, built with plain HTML, CSS and JavaScript.
+This is a browser-based frontend concept for AERIS OS. It is designed as a responsive desktop workspace using plain HTML, CSS and JavaScript.
+
+## Preview
+Open `desktop.html` in a modern browser.
+
+## Included
+- Emerald-green layered wallpaper and translucent mint glass panels
+- Top search/status bar, left app dock and centred bottom dock
+- Welcome, weather, calendar and music widgets
+- Sample Files window, AERIS Store preview and Settings window
+- App Library with search, quick settings panel and generic app previews
+- Window close, minimise and maximise controls
+- Responsive layout for smaller screens
+
+## Important
+This is a frontend prototype. Account authentication, real cloud storage, app installation, live weather, calendar syncing, web browsing and audio playback are not connected.
 
 ## Files
-- `desktop.html` — desktop layout and UI
-- `desktop.css` — green glass visual design and responsive layout
-- `desktop.js` — launcher, app windows, search, clock and demo interactions
-
-## Install in your GitHub repository
-Upload all three files into the root of your existing `aeris-os` repository. Keep your existing authentication files (`signup.html`, `signin.html`, `forgot-password.html`, `reset-password.html`, `styles.css`, `script.js`) unchanged.
-
-Then open `desktop.html` in your browser to preview the desktop.
-
-## Included interactions
-- Left dock and bottom dock open app windows
-- App launcher opens and filters apps
-- Files, Browser, Store, Settings, Music, Photos, Calendar and Notes demo windows
-- Clock updates to the device's local time
-- Search button opens the launcher
-- Window close, minimise and maximise controls
-- Responsive layout for phone and tablet-sized screens
-
-## Prototype limitations
-This is frontend-only. Files are sample UI, cloud storage is not connected, browser navigation is not implemented, and music playback is a visual demo. No Firebase or backend services are connected.
+- `desktop.html` — interface structure
+- `desktop.css` — visual design and responsive layout
+- `desktop.js` — interactions
