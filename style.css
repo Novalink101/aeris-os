@@ -99,3 +99,10 @@ html{scroll-behavior:auto}
 
 #work .grid img{aspect-ratio:16/10;object-fit:cover}
 html:not(.js) h1,html:not(.js) .hero .btn{animation:none}
+
+.hero{min-height:min(820px,calc(100vh - 74px));display:flex;flex-direction:column;place-content:normal;justify-content:center;align-items:flex-start;text-align:left;gap:24px;padding:56px 5vw;background:linear-gradient(90deg,#fbfcfd 0,#eef0f3 36%,#8b919b 54%,#111620 68%,#0d111a)}
+.hero .art{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.hero .brand{position:relative;width:min(450px,38vw);z-index:1}.hero .big{width:100%;display:block}.hero .ring{width:80%;top:50%;left:50%}
+.hero h1,.hero .btn{z-index:1;max-width:min(400px,40vw)}
+@media(min-width:701px){header{background:linear-gradient(90deg,#fbfcfd 45%,#8b919b 66%,#111620 82%)}}
+@media(max-width:700px){.hero{align-items:center;text-align:center;min-height:0;padding:80px 6vw 0;background:linear-gradient(#fbfcfd 0,#eef0f3 45%,#8b919b 62%,#111620 75%)}.hero .brand{width:82vw}.hero h1,.hero .btn{max-width:100%}.hero .art{order:2;position:static;width:112vw;max-width:none;height:auto;align-self:center;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}}
