@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speed Camera</title>
+<style>
+  :root{
+    --bg:#0c0f0d; --panel:#141a16; --line:#263029;
+    --text:#e7efe9; --dim:#8aa092; --accent:#4fe08a;
+    --green:#36d865; --yellow:#f2c13d; --red:#ef4b4b;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+    font-family:ui-monospace,"SF Mono",Consolas,monospace;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  #stage{position:relative;width:100%;max-width:720px;margin:0 auto;background:#000;}
+  video{display:none;}
+  canvas{width:100%;display:block;touch-action:none;}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;max-width:720px;margin:0 auto;align-items:center;}
+  button{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:6px;padding:10px 14px;font:inherit;font-size:13px;letter-spacing:.02em;}
+  button.primary{background:var(--accent);color:#06130a;border-color:var(--accent);font-weight:600;}
+  button:disabled{opacity:.4;}
+  label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:3px;}
+  input[type=number]{width:70px;background:#0c120e;color:var(--text);border:1px solid var(--line);
+    border-radius:4px;padding:6px;font:inherit;}
+  #status{font-size:12px;color:var(--dim);padding:0 10px 10px;max-width:720px;margin:0 auto;}
+  #status b{color:var(--accent);}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--dim);padding:0 10px 14px;max-width:720px;margin:0 auto;}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+  h1{font-size:14px;letter-spacing:.04em;color:var(--dim);font-weight:600;padding:12px 10px 0;max-width:720px;margin:0 auto;}
+</style>
+</head>
+<body>
+  <h1>SPEED CAMERA — in-browser YOLO</h1>
+  <div id="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="canvas"></canvas>
+  </div>
+  <div class="bar">
+    <button id="btnStart" class="primary">Start camera</button>
+    <button id="btnCalib" disabled>Calibrate road (4 taps)</button>
+    <button id="btnReset" disabled>Clear calibration</button>
+    <label>Road width (m)<input id="roadW" type="number" value="7" step="0.5" min="1"></label>
+    <label>Visible length (m)<input id="roadL" type="number" value="30" step="1" min="3"></label>
+    <label>Conf<input id="confIn" type="number" value="0.4" step="0.05" min="0.1" max="0.9"></label>
+  </div>
+  <div id="status">Load a model file (model.onnx) next to this page, then press Start camera.</div>
+  <div class="legend">
+    <span><i class="sw" style="background:#36d865"></i>&lt; 60 km/h</span>
+    <span><i class="sw" style="background:#f2c13d"></i>60–100 km/h</span>
+    <span><i class="sw" style="background:#ef4b4b"></i>&gt; 100 km/h</span>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
